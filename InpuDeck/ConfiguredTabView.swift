@@ -44,32 +44,20 @@ struct ConfiguredTabView<Content: View>: View {
     @ViewBuilder
     private func tabLabel(_ tab: AppTab) -> some View {
         if expertMode {
-            icon(tab, offset: -18).accessibilityLabel(localized(tab.titleKey))
+            icon(tab).accessibilityLabel(localized(tab.titleKey))
         } else {
             Label {
                 Text(localized(tab.titleKey))
             } icon: {
-                icon(tab, offset: 0)
+                icon(tab)
             }
         }
     }
 
     @ViewBuilder
-    private func icon(_ tab: AppTab, offset: CGFloat) -> some View {
-        // 15 % larger than the default, in the same box as the other tabs so
-        // the glyphs sit level with their neighbours in expert mode, where
-        // the labels are hidden.
-        if let asset = tab.assetName {
-            Image(asset)
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 28, height: 28)
-                .offset(y: offset)
-        } else {
-            Image(systemName: tab.systemImage)
-                .font(.system(size: 25))
-                .frame(width: 30, height: 30)
-        }
+    private func icon(_ tab: AppTab) -> some View {
+        Image(systemName: tab.systemImage)
+            .font(.system(size: 25))
+            .frame(width: 30, height: 30)
     }
 }

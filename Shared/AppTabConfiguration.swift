@@ -16,14 +16,13 @@ enum AppTab: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var systemImage: String {
         switch self {
-        case .input, .keyboard: "keyboard"
+        case .input: "text.cursor"
+        case .keyboard: "keyboard"
         case .tools: "switch.2"
         case .commands: "command.square"
         case .remote: "tv"
         }
     }
-
-    var assetName: String? { self == .input ? "InputTabIcon" : nil }
 }
 
 /// Stable identities, not visible indices. Unknown/duplicate saved IDs are

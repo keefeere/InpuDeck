@@ -5,6 +5,10 @@ struct AppTabConfigurationTests {
     static func main() {
         let defaults = AppTabConfiguration()
         precondition(defaults.order == [.input, .keyboard, .tools, .commands, .remote])
+        // The input tab uses a system icon like every other tab; a custom
+        // asset would drift from the rest (and jump between modes).
+        precondition(AppTab.input.systemImage == "text.cursor")
+        precondition(AppTab.allCases.allSatisfy { !$0.systemImage.isEmpty })
         precondition(defaults.visibleTabs == defaults.order)
         precondition(AppTabConfiguration(rawValue: "invalid") == defaults)
 
