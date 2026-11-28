@@ -64,8 +64,8 @@ struct ConfiguredTabView<Content: View>: View {
                 .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 24, height: 24)
-                .offset(y: -3)
+                .frame(width: 26, height: 26)
+                .offset(y: -6)
         } else {
             Image(systemName: tab.systemImage)
                 .font(.system(size: 25))
