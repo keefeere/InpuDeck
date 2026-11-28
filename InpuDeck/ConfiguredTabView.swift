@@ -67,7 +67,7 @@ struct ConfiguredTabView<Content: View>: View {
                 .frame(width: 30, height: 30)
         } else {
             Image(systemName: tab.systemImage)
-                .font(.system(size: 26))
+                .font(.system(size: 25))
                 .frame(width: 30, height: 30)
         }
     }
